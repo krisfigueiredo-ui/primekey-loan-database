@@ -60,16 +60,16 @@ erDiagram
         varchar RiskCategory
     }
     PERSONAL_CUSTOMER {
-        char CustomerID PK_FK
+        char CustomerID PK "also FK to Customers"
         varchar FirstName
         varchar LastName
         date DOB
-        char SSN UK
+        char SSN "UNIQUE"
     }
     BUSINESS_CUSTOMER {
-        char CustomerID PK_FK
+        char CustomerID PK "also FK to Customers"
         varchar BusinessName
-        char EIN UK
+        char EIN "UNIQUE"
         varchar ContactPersonName
         varchar BusinessType
     }
@@ -85,7 +85,7 @@ erDiagram
     LOANS {
         char LoanID PK
         char CustomerID FK
-        char ApplicationID FK_UK
+        char ApplicationID FK "UNIQUE - enforces 1:1"
         char RateID FK
         decimal Principal_Amount
         date Effective_Date
@@ -261,10 +261,16 @@ GROUP BY Loan_Type;
 
 ```
 PrimeKey-Loan-Database/
-├── README.md              # this report
-└── docs/
-    └── data-dictionary.md # full column-level specification for all 10 tables
+├── README.md                  # this report
+├── schema.sql                 # full DDL — tables, keys, constraints, indexes
+├── docs/
+│   ├── data-dictionary.md     # column-level spec for all 10 tables
+│   └── PrimeKey_Data_Dictionary.docx
+└── slides/
+    └── PrimeKey-Loan-Operations-Database.pptx   # project presentation
 ```
+
+[`schema.sql`](schema.sql) is runnable MySQL 8 DDL. It creates the tables in dependency order with every key, `CHECK` constraint, and reporting index described above, and closes with two concrete implementations for the subtype-exclusivity gap.
 
 ---
 
